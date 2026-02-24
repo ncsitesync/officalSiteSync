@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteSync | Websites + Booking Systems</title>
+  <meta name="description" content="Premium websites and booking systems for contractors and local service businesses." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#081a3a;
+      --nav:#0a1a38;
+      --hero1:#10285a;
+      --hero2:#2451b6;
+      --section-dark:#0b1d40;
+      --section-mid:#102956;
+      --section-light:#14356d;
+      --text:#f4f8ff;
+      --muted:#d7e4ff;
+      --line:rgba(255,255,255,.14);
+      --btn:#2d6cff;
+      --btn-dark:#1f57db;
+      --radius:18px;
+      --shadow:0 18px 40px rgba(0,0,0,.28);
+      --max:1160px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(92%, var(--max));margin:0 auto}
+
+    /* NAV */
+    .nav-wrap{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(10,26,56,.94);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      font-size:1.05rem;
+    }
+    .brand-logo{
+      width:36px;height:36px;
+      border-radius:8px;
+      object-fit:cover;
+      background:#13306a;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .nav-links a{
+      color:var(--muted);
+      font-weight:700;
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:.92rem;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,.06); color:#fff;}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:none;
+      border-radius:12px;
+      font-weight:800;
+      padding:11px 16px;
+      cursor:pointer;
+      font-family:inherit;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(180deg,var(--btn),var(--btn-dark));
+      box-shadow:0 10px 24px rgba(45,108,255,.25);
+    }
+    .btn-light{
+      color:#0c1d3f;
+      background:#fff;
+    }
+    .btn-outline{
+      color:#fff;
+      background:transparent;
+      border:1px solid rgba(255,255,255,.55);
+    }
+
+    /* HERO */
+    .hero{
+      background:linear-gradient(180deg,var(--hero1) 0%, var(--hero2) 100%);
+      padding:28px 0 22px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .hero-wrap{
+      padding:20px 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      align-items:center;
+    }
+    .hero h1{
+      margin:0 0 12px;
+      font-size:clamp(2rem,3.4vw,3.35rem);
+      line-height:1.02;
+      letter-spacing:-.03em;
+      font-weight:900;
+      max-width:12.5ch;
+    }
+    .hero p.lead{
+      margin:0 0 16px;
+      color:rgba(255,255,255,.88);
+      font-size:1.02rem;
+      max-width:54ch;
+    }
+    .hero-list{
+      margin:0 0 18px;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:6px;
+    }
+    .hero-list li{
+      color:#eef4ff;
+      font-weight:500;
+      font-size:.96rem;
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+    }
+    .hero-list li::before{
+      content:"✓";
+      font-weight:900;
+      color:#fff;
+      margin-top:0;
+      opacity:.95;
+    }
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .video-card{
+      background:rgba(0,0,0,.15);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;
+      padding:10px;
+      box-shadow:var(--shadow);
+    }
+    .video-wrap{
+      width:100%;
+      aspect-ratio:16/9;
+      border-radius:16px;
+      overflow:hidden;
+      background:#000;
+    }
+    .video-wrap iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+
+    /* SECTION SHARED */
+    section{
+      padding:22px 0;
+    }
+    .section-box{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .section-head{
+      margin-bottom:12px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:1.15rem;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .section-head p{
+      margin:5px 0 0;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    /* TEMPLATES */
+    .templates-sec{background:var(--section-dark)}
+    .templates-box{background:rgba(255,255,255,.02)}
+    .template-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .template-card{
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:10px;
+    }
+    .thumb{
+      height:128px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        linear-gradient(135deg,#14305f,#1f4ea0);
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb::after{
+      content:"";
+      position:absolute;
+      inset:9px;
+      border-radius:7px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08) 26%, transparent 26%),
+        linear-gradient(180deg, transparent 46%, rgba(255,255,255,.05) 46%, rgba(255,255,255,.05) 52%, transparent 52%);
+    }
+    .template-card h3{
+      margin:8px 0 3px;
+      font-size:.92rem;
+      font-weight:700;
+    }
+    .template-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:.82rem;
+    }
+
+    /* FORM SECTION */
+    .form-sec{background:var(--section-mid)}
+    .form-box{background:rgba(255,255,255,.02)}
+    .contact-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .email-pill{
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.03);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:.84rem;
+      color:#fff;
+    }
+    .form-frame{
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(255,255,255,.02);
+    }
+    .airtable-embed{
+      width:100%;
+      height:980px;
+      border:0;
+      display:block;
+      background:transparent;
+    }
+
+    /* FOOTER */
+    footer{
+      background:var(--section-light);
+      padding:18px 0 28px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .footer-box{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .footer-box p{
+      margin:0;
+      color:var(--muted);
+      font-size:.86rem;
+    }
+    .footer-links{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .footer-links a{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:10px;
+      padding:7px 10px;
+      color:var(--muted);
+      font-size:.82rem;
+      font-weight:700;
+    }
+    .footer-links a:hover{
+      color:#fff;
+      background:rgba(255,255,255,.04);
+    }
+
+    /* STICKY REQUEST POPUP */
+    .request-sticky{
+      position:fixed;
+      left:14px;
+      right:14px;
+      bottom:14px;
+      z-index:1200;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+    }
+    .request-bubble{
+      width:min(430px, 100%);
+      background:rgba(8,20,44,.96);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:16px;
+      box-shadow:0 20px 45px rgba(0,0,0,.35);
+      padding:10px;
+      pointer-events:auto;
+      transform:translateY(0);
+      transition:opacity .16s ease, transform .16s ease;
+    }
+    .request-bubble.hidden{
+      opacity:0;
+      transform:translateY(10px);
+      pointer-events:none;
+    }
+    .request-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .request-copy{
+      flex:1 1 230px;
+      min-width:0;
+    }
+    .request-copy strong{
+      display:block;
+      font-size:.9rem;
+      line-height:1.2;
+      margin-bottom:2px;
+    }
+    .request-copy span{
+      display:block;
+      color:var(--muted);
+      font-size:.78rem;
+      line-height:1.25;
+    }
+    .request-actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn-mini{
+      padding:9px 12px;
+      border-radius:10px;
+      font-size:.82rem;
+      font-weight:800;
+    }
+    .btn-close{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    /* MOBILE */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero h1{max-width:unset}
+      .template-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .nav{min-height:64px}
+      .nav-links .hide-sm{display:none}
+      .template-grid{grid-template-columns:1fr}
+      .airtable-embed{height:900px}
+      .hero{padding-top:18px}
+      .hero h1{font-size:1.85rem}
+      .hero p.lead{font-size:.95rem}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <div class="container nav">
+      <div class="brand">
+        <!-- Replace logo.png with your real logo file -->
+        <img class="brand-logo" src="logo.png" alt="SiteSync logo" onerror="this.style.display='none'">
+        <span>SiteSync</span>
+      </div>
+
+      <div class="nav-links">
+        <a class="hide-sm" href="#learn">Learn More</a>
+        <a class="hide-sm" href="#request">Contact</a>
+        <!-- Replace # with your Stripe payment link -->
+        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Get Started</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Premium Websites Built for Contractors & Local Service Businesses</h1>
+          <p class="lead">
+            We design fast, modern, high-converting websites with integrated booking systems tailored for blue-collar businesses.
+          </p>
+
+          <ul class="hero-list">
+            <li>Built for HVAC, Plumbing, Electrical & Landscaping</li>
+            <li>Booking Requests Sent Directly to Your Email</li>
+            <li>Fast Deployment with Professional Hosting</li>
+            <li>Clean Modern Blue & White Branding</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#request">Request Website</a>
+            <!-- Replace # with your Stripe link if desired -->
+            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">Secure Your Spot</a>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrap">
+            <!-- Replace VIDEO_ID with your YouTube video ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID"
+              title="SiteSync demo video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEARN / TEMPLATES -->
+  <section id="learn" class="templates-sec">
+    <div class="container">
+      <div class="section-box templates-box">
+        <div class="section-head">
+          <h2>Template Options</h2>
+          <p>Pick a layout style and I’ll customize it for your business.</p>
+        </div>
+
+        <div class="template-grid">
+          <div class="template-card">
+            <div class="thumb"></div>
+            <h3>Template 01</h3>
+            <p>Clean and modern</p>
+          </div>
+          <div class="template-card">
+            <div class="thumb"></div>
+            <h3>Template 02</h3>
+            <p>Bold contractor style</p>
+          </div>
+          <div class="template-card">
+            <div class="thumb"></div>
+            <h3>Template 03</h3>
+            <p>Local service focused</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUEST FORM -->
+  <section id="request" class="form-sec">
+    <div class="container">
+      <div class="section-box form-box">
+        <div class="contact-row">
+          <div class="section-head" style="margin:0;">
+            <h2>Request Form</h2>
+            <p>Fill this out and I’ll reach out with next steps for your website setup.</p>
+          </div>
+          <a class="email-pill" href="mailto:ncsitesync@gmail.com">ncsitesync@gmail.com</a>
+        </div>
+
+        <div class="form-frame">
+          <iframe class="airtable-embed"
+            src="https://airtable.com/embed/appdZIug9M1LhksJQ/pagWmf4SdPtp3q275/form"
+            frameborder="0"
+            title="SiteSync Airtable Form">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-box">
+        <p><strong style="color:#fff;">SiteSync</strong> • Based in NC • Websites + booking systems for contractors</p>
+        <div class="footer-links">
+          <a href="#learn">Learn More</a>
+          <a href="#request">Contact</a>
+          <a href="mailto:ncsitesync@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Request Prompt (closes when clicking outside) -->
+  <div class="request-sticky">
+    <div class="request-bubble" id="requestBubble">
+      <div class="request-row">
+        <div class="request-copy">
+          <strong>Click here to request a webpage!</strong>
+          <span>Tap the button and jump straight to the request form.</span>
+        </div>
+        <div class="request-actions">
+          <a class="btn btn-primary btn-mini" id="requestJumpBtn" href="#request">Request</a>
+          <button class="btn btn-close btn-mini" id="requestCloseBtn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const bubble = document.getElementById('requestBubble');
+      const closeBtn = document.getElementById('requestCloseBtn');
+      const jumpBtn = document.getElementById('requestJumpBtn');
+
+      function closeBubble() {
+        bubble.classList.add('hidden');
+      }
+
+      function openBubble() {
+        bubble.classList.remove('hidden');
+      }
+
+      // Close when pressing the close button
+      closeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeBubble();
+      });
+
+      // Jump to form and close bubble
+      jumpBtn.addEventListener('click', function () {
+        closeBubble();
+      });
+
+      // Close if clicking anywhere outside the bubble
+      document.addEventListener('click', function (e) {
+        if (!bubble.contains(e.target)) {
+          closeBubble();
+        }
+      });
+
+      // Prevent inside clicks from closing it unless button is clicked
+      bubble.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+
+      // Optional: reopen if user scrolls back near top
+      window.addEventListener('scroll', function () {
+        if (window.scrollY < 120) openBubble();
+      });
+    })();
+  </script>
+
+</body>
+</html>
